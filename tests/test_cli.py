@@ -34,3 +34,13 @@ class TestCLI(unittest.TestCase):
         result = self.run_cli("ask", "--help")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("question", result.stdout)
+
+    def test_index_dispatches_to_command_handler(self) -> None:
+        result = self.run_cli("index", "https://github.com/owner/repo")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("index", result.stderr)
+
+    def test_ask_dispatches_to_command_handler(self) -> None:
+        result = self.run_cli("ask", "How does login work?")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("ask", result.stderr)

@@ -1,6 +1,7 @@
 from collections.abc import Sequence
 import argparse
-import sys
+
+from codeatlas.commands import register_commands
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -13,26 +14,7 @@ def build_parser() -> argparse.ArgumentParser:
         dest="command",
         required=True,
     )
-
-    index_parser = subparsers.add_parser(
-        "index",
-        help="Index a public GitHub repository.",
-        description="Index a public GitHub repository.",
-    )
-    index_parser.add_argument(
-        "repository_url",
-        help="URL of the GitHub repository.",
-    )
-
-    ask_parser = subparsers.add_parser(
-        "ask",
-        help="Ask a question about the indexed code.",
-        description="Ask a question about the indexed code.",
-    )
-    ask_parser.add_argument(
-        "question",
-        help="The question you want to ask about the code.",
-    )
+    register_commands(subparsers)
 
     return parser
 
@@ -40,8 +22,7 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    print(f"Command '{args.command}' is not implemented yet.", file=sys.stderr)
-    return 1
+    return args.handler(args)
 
 
 if __name__ == "__main__":
